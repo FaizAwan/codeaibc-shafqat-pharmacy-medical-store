@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharmacy Medical Store System</title>
+<meta name="description" content="Pharmacy Medical Store System - manage medicines, stock, expiry and sales.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg>
+      </span>
+      <span class="brand-name">Pharmacy<span>MS</span></span>
+    </div>
+    <nav class="side-nav">
+      <button class="nav-link active" data-section="dashboard" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-link" data-section="medicines" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5 3.5 13.5a2 2 0 0 1 0-2.8l7.2-7.2a2 2 0 0 1 2.8 0l7 7a2 2 0 0 1 0 2.8l-7.2 7.2a2 2 0 0 1-2.8 0Z"/><path d="M9 15h6"/></svg>
+        Medicines
+      </button>
+      <button class="nav-link" data-section="stock" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>
+        Stock
+      </button>
+      <button class="nav-link" data-section="expiry" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18M9 15l2 2 4-4"/></svg>
+        Expiry
+      </button>
+      <button class="nav-link" data-section="sales" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg>
+        Sales / POS
+      </button>
+    </nav>
+    <button class="btn btn-ghost btn-danger" id="resetBtn" type="button">Reset demo data</button>
+  </aside>
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <div class="content">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <h1 class="page-title" id="pageTitle">Dashboard</h1>
+      <span class="today" id="today"></span>
+    </header>
+
+    <main id="main">
+
+      <!-- DASHBOARD -->
+      <section class="view" id="view-dashboard" aria-labelledby="pageTitle">
+        <div class="stats" id="stats"></div>
+        <div class="panel">
+          <div class="panel-head"><h2>Recent sales</h2></div>
+          <div class="table-wrap" id="recentSales"></div>
+        </div>
+      </section>
+
+      <!-- MEDICINES -->
+      <section class="view" id="view-medicines" hidden>
+        <div class="toolbar">
+          <label class="field"><span class="field-label">Search</span>
+            <input id="search" type="search" placeholder="Search name, batch, supplier...">
+          </label>
+          <label class="field"><span class="field-label">Category</span>
+            <select id="categoryFilter"><option value="">All categories</option></select>
+          </label>
+          <button class="btn btn-primary" id="addMedBtn" type="button">+ Add medicine</button>
+        </div>
+        <div class="panel"><div class="table-wrap" id="medTable"></div></div>
+      </section>
+
+      <!-- STOCK -->
+      <section class="view" id="view-stock" hidden>
+        <div class="panel">
+          <div class="panel-head"><h2>Low stock (1 - 9 units)</h2></div>
+          <div class="table-wrap" id="lowStock"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Out of stock</h2></div>
+          <div class="table-wrap" id="outStock"></div>
+        </div>
+      </section>
+
+      <!-- EXPIRY -->
+      <section class="view" id="view-expiry" hidden>
+        <div class="panel">
+          <div class="panel-head"><h2>Expiring within 90 days</h2></div>
+          <div class="table-wrap" id="expiring"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>Already expired</h2></div>
+          <div class="table-wrap" id="expired"></div>
+        </div>
+      </section>
+
+      <!-- SALES / POS -->
+      <section class="view" id="view-sales" hidden>
+        <div class="pos-grid">
+          <div class="panel pos-form">
+            <div class="panel-head"><h2>New sale</h2></div>
+            <form id="posForm" class="pos-form-grid">
+              <label class="field"><span class="field-label">Medicine</span>
+                <select id="posMed" required></select>
+              </label>
+              <label class="field"><span class="field-label">Quantity</span>
+                <input id="posQty" type="number" min="1" value="1" required>
+              </label>
+              <label class="field"><span class="field-label">Customer name</span>
+                <input id="posCustomer" type="text" placeholder="Walk-in customer" required>
+              </label>
+              <button class="btn btn-primary" type="submit">Add to cart</button>
+            </form>
+            <div class="cart">
+              <div class="panel-head"><h2>Cart</h2></div>
+              <div class="table-wrap" id="cartTable"></div>
+              <div class="cart-total" id="cartTotal">Total: Rs 0</div>
+              <div class="cart-actions">
+                <button class="btn btn-ghost" id="clearCart" type="button">Clear cart</button>
+                <button class="btn btn-primary" id="checkout" type="button">Checkout</button>
+              </div>
+            </div>
+            <div class="receipt" id="receipt" hidden></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Sales history</h2></div>
+            <div class="table-wrap" id="salesHistory"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Medicine add/edit modal -->
+<div class="modal" id="medModal" role="dialog" aria-modal="true" aria-labelledby="medModalTitle" hidden>
+  <div class="modal-card">
+    <div class="panel-head"><h2 id="medModalTitle">Add medicine</h2>
+      <button class="icon-btn" id="medModalClose" aria-label="Close dialog" type="button">&times;</button>
+    </div>
+    <form id="medForm" class="med-form">
+      <input type="hidden" id="medId">
+      <label class="field"><span class="field-label">Name</span><input id="medName" type="text" required></label>
+      <label class="field"><span class="field-label">Category</span><input id="medCategory" type="text" required list="catList"></label>
+      <datalist id="catList"></datalist>
+      <label class="field"><span class="field-label">Batch no.</span><input id="medBatch" type="text" required></label>
+      <label class="field"><span class="field-label">Price (Rs)</span><input id="medPrice" type="number" min="0" step="0.01" required></label>
+      <label class="field"><span class="field-label">Stock quantity</span><input id="medStock" type="number" min="0" required></label>
+      <label class="field"><span class="field-label">Expiry date</span><input id="medExpiry" type="date" required></label>
+      <label class="field"><span class="field-label">Supplier</span><input id="medSupplier" type="text" required></label>
+      <p class="form-error" id="medFormError" role="alert" hidden></p>
+      <div class="cart-actions">
+        <button class="btn btn-ghost" type="button" id="medCancel">Cancel</button>
+        <button class="btn btn-primary" type="submit">Save medicine</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<p id="out" role="status" class="toast" aria-live="polite"></p>
+
+<script src="app.js"></script>
+</body>
+</html>
